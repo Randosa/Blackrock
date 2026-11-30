@@ -473,6 +473,13 @@ patches:
      allows installation from other sites if desired by the user.
     category: "Mozilla"
 
+  - file: "gecko-blackrock-reserve-media-addon-id.patch"
+    name: "Gecko - Reserve the Blackrock media add-on ID"
+    description: "Requires the APK resource origin and the built-in location for the media blocker."
+    reason: "Prevents profile add-ons from taking over a built-in private-browsing grant."
+    effect: "Third-party add-ons cannot reuse the Blackrock media blocker ID."
+    category: "Security"
+
   - file: "gecko-remove-privileged-addon-signing-status.patch"
     name: "Gecko - Remove privileged add-on signing status"
     description: "Prevents Mozilla add-ons from returning the 'PRIVILEGED' and 'SYSTEM' add-on signing states."
@@ -549,13 +556,6 @@ patches:
         - dnsforge.de (Normal)
     reason: "To add support for multiple secure DNS providers in the UI settings."
     effect: "Adds a selection of carefully selected DoH providers for the users to choose from."
-    category: "Privacy"
-
-  - file: "fenix-sanitize-data-on-exit-by-default.patch"
-    name: "Fenix - Sanitize data on exit"
-    description: "Ensures the UI reflects our values to sanitize data on exit by default."
-    reason: "Protects privacy between browser sessions."
-    effect: "Automatically clears tabs, history, cache, and download list when browser closes."
     category: "Privacy"
 
   - file: "a-c-configure-default-search-engines.patch"
@@ -929,6 +929,20 @@ patches:
     reason: |
       To allow users to easily control their browsing experience.
     effect: "Users can conveniently enable/disable these features as needed to meet their needs."
+    category: "User Interface"
+
+  - file: "fenix-blackrock-forest-theme.patch"
+    name: "Fenix - Blackrock Forest theme"
+    description: "Applies a Hyprland-inspired charcoal and moss palette to dark browser chrome."
+    reason: "Gives the toolbar, home screen, and settings a consistent appearance."
+    effect: "Android views and Compose share the Blackrock Forest palette."
+    category: "User Interface"
+
+  - file: "fenix-blackrock-navigation.patch"
+    name: "Fenix - Blackrock navigation"
+    description: "Adds back and forward buttons to the expanded phone toolbar."
+    reason: "Makes history navigation reachable beside tabs and the menu."
+    effect: "Keeps site information and the address field in their existing row."
     category: "User Interface"
 
   - file: "fenix-ironfox-ui.patch"

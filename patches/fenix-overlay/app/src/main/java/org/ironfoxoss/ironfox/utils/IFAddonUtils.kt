@@ -21,6 +21,32 @@ import org.mozilla.fenix.ext.components
 object IFAddonUtils {
   private val logger = Logger("IFAddonUtils")
 
+  private const val BLACKROCK_MEDIA_ID = "media@blackrock.invalid"
+  private const val BLACKROCK_MEDIA_URL = "resource://android/assets/extensions/blackrock/"
+
+  // Gecko reserves this ID exclusively for the APK resource.
+  fun isBlackrockMediaBlocker(addon: Addon): Boolean = addon.id == BLACKROCK_MEDIA_ID
+
+  fun installBlackrockMediaBlocker(runtime: WebExtensionRuntime) {
+    runtime.installBuiltInWebExtension(
+      BLACKROCK_MEDIA_ID,
+      BLACKROCK_MEDIA_URL,
+      onSuccess = { extension ->
+        if (!extension.isBuiltIn()) {
+          logger.error("Refusing to grant private access to an unpackaged Blackrock extension.")
+        } else if (!extension.isAllowedInPrivateBrowsing()) {
+          runtime.setAllowedInPrivateBrowsing(
+            extension,
+            true,
+            onSuccess = { logger.info("Blackrock media blocker is available in private tabs.") },
+            onError = { error -> logger.error("Could not enable private media blocking.", error) },
+          )
+        }
+      },
+      onError = { error -> logger.error("Could not start Blackrock media blocking.", error) },
+    )
+  }
+
   val CURSOR = Addon(
     id = "cursor@ironfoxoss.org",
     downloadUrl = "resource://android/assets/extensions/cursor/"
@@ -53,8 +79,8 @@ object IFAddonUtils {
    * @param addon The add-on we should check
    */
   fun isAddonBuiltIn(addon: Addon): Boolean {
-    if (addon.id == CURSOR.id || addon.id == FXA_WEBCHANNEL.id || addon.id == ICONS.id ||
-     addon.id == READERVIEW.id || addon.id == WEBCOMPAT.id) {
+    if (isBlackrockMediaBlocker(addon) || addon.id == CURSOR.id || addon.id == FXA_WEBCHANNEL.id ||
+      addon.id == ICONS.id || addon.id == READERVIEW.id || addon.id == WEBCOMPAT.id) {
       return true
     } else {
       return false

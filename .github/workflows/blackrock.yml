@@ -1,0 +1,101 @@
+name: Blackrock checks and ARM64 release
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 13 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: node --test blackrock/tests/*.test.cjs
+
+  upstream:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - run: bash blackrock/check-upstream.sh | tee -a "$GITHUB_STEP_SUMMARY"
+
+  arm64:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
+    needs: test
+    runs-on: [self-hosted, linux, x64, blackrock-build]
+    environment: android-build
+    timeout-minutes: 600
+    env:
+      CONTAINER_IMAGE: blackrock-builder:ci
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build candidate without APK signing credentials
+        env:
+          BLACKROCK_SAFE_BROWSING_API_KEY: ${{ secrets.BLACKROCK_SAFE_BROWSING_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$BLACKROCK_SAFE_BROWSING_API_KEY"
+          umask 077
+          keyfile=$(mktemp)
+          trap 'rm -f "$keyfile"' EXIT
+          printf '%s' "$BLACKROCK_SAFE_BROWSING_API_KEY" > "$keyfile"
+          unset BLACKROCK_SAFE_BROWSING_API_KEY
+          export IRONFOX_BUILD_DATE_OVERRIDE="$(date -u -d "$(git show -s --format=%cI HEAD)" +%FT%TZ)"
+          docker build --tag "$CONTAINER_IMAGE" .
+          docker run --rm -v "$PWD:/app" -v "$keyfile:/safebrowsing-key:ro" \
+            -e IRONFOX_BUILD_DATE_OVERRIDE -e IRONFOX_SB_GAPI_KEY_FILE=/safebrowsing-key \
+            -e IRONFOX_RELEASE=1 -e IRONFOX_SIGN=0 -e IRONFOX_SIGN_SKIP_ADB=1 \
+            "$CONTAINER_IMAGE" bash -c './scripts/get_sources.sh && ./scripts/prebuild.sh && ./scripts/build.sh arm64'
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: arm64-build-input
+          path: outputs/apk/*-arm64-v8a-debug-signed.apk
+          retention-days: 1
+          if-no-files-found: error
+
+  sign:
+    needs: arm64
+    runs-on: ubuntu-24.04
+    environment: android-release
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: arm64-build-input
+          path: outputs/apk
+      - name: Sign and verify the candidate
+        env:
+          BLACKROCK_KEYSTORE_B64: ${{ secrets.BLACKROCK_KEYSTORE_B64 }}
+          BLACKROCK_KEYSTORE_PASSWORD: ${{ secrets.BLACKROCK_KEYSTORE_PASSWORD }}
+          BLACKROCK_SIGNER_SHA256: ${{ vars.BLACKROCK_SIGNER_SHA256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          source blackrock/upstream.env
+          version=${BLACKROCK_IRONFOX_TAG#v}
+          [[ "$BLACKROCK_SIGNER_SHA256" =~ ^[[:xdigit:]]{64}$ ]]
+          export IRONFOX_ANDROID_SDK_BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          secrets_dir=$(mktemp -d)
+          trap 'rm -f "$secrets_dir/keystore.p12" "$secrets_dir/password"; rmdir "$secrets_dir"' EXIT
+          printf '%s' "$BLACKROCK_KEYSTORE_B64" | base64 --decode > "$secrets_dir/keystore.p12"
+          printf '%s\n' "$BLACKROCK_KEYSTORE_PASSWORD" > "$secrets_dir/password"
+          "$IRONFOX_ANDROID_SDK_BUILD_TOOLS/apksigner" sign \
+            --ks "$secrets_dir/keystore.p12" --ks-key-alias blackrock --ks-pass "file:$secrets_dir/password" \
+            --out "outputs/apk/ironfox-$version-arm64-v8a.apk" \
+            "outputs/apk/ironfox-$version-arm64-v8a-debug-signed.apk"
+          ./blackrock/package-release.sh
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: blackrock-arm64
+          path: |
+            outputs/blackrock/*.apk
+            outputs/blackrock/*.sha256
+          if-no-files-found: error

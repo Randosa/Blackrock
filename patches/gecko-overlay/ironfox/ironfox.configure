@@ -137,8 +137,8 @@ def ironfox_channel(release):
 @depends("--enable-ironfox-release")
 def ironfox_app_id(release):
   if release:
-    return "org.ironfoxoss.ironfox"
-  return "org.ironfoxoss.ironfox.nightly"
+    return "org.blackrock.browser"
+  return "org.blackrock.browser.nightly"
 
 set_define("IRONFOX_APP_ID", ironfox_app_id)
 

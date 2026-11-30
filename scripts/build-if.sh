@@ -492,9 +492,9 @@ if [[ "${IRONFOX_RELEASE}" != 1 ]] && [[ "${IRONFOX_RELEASE}" != 0 ]]; then
 fi
 
 verify_env "${IRONFOX_NAME}" 'IRONFOX_NAME' || return 1
-if [[ "${IRONFOX_NAME}" != 'IronFox' ]] && [[ "${IRONFOX_NAME}" != 'IronFox Nightly' ]]; then
+if [[ "${IRONFOX_NAME}" != 'Blackrock' ]] && [[ "${IRONFOX_NAME}" != 'Blackrock Nightly' ]]; then
   echo_red_text "ERROR: IRONFOX_NAME (${IRONFOX_NAME}) is invalid!"
-  echo "Please ensure that IRONFOX_NAME is set to 'IronFox' or 'IronFox Nightly'."
+  echo "Please ensure that IRONFOX_NAME is set to 'Blackrock' or 'Blackrock Nightly'."
   echo_red_text 'Aborting...'
   return 1
 fi
@@ -979,17 +979,17 @@ function prep_fenix() {
 
   # Set-up the app ID, version name and version code
   if [[ "${IRONFOX_RELEASE}" == 1 ]]; then
-    local -r fenix_app_id_suffix='ironfox'
+    local -r fenix_app_id_suffix='browser'
   else
-    local -r fenix_app_id_suffix='ironfox.nightly'
+    local -r fenix_app_id_suffix='browser.nightly'
   fi
-  local -r fenix_app_id="org.ironfoxoss.${fenix_app_id_suffix}"
+  local -r fenix_app_id="org.blackrock.${fenix_app_id_suffix}"
 
   # shellcheck disable=SC2140
   "${IRONFOX_SED}" -i \
-    -e 's|applicationId "org.mozilla"|applicationId "org.ironfoxoss"|g' \
+    -e 's|applicationId "org.mozilla"|applicationId "org.blackrock"|g' \
     -e "s|applicationIdSuffix \"".firefox\""|applicationIdSuffix \"".${fenix_app_id_suffix}\""|g" \
-    -e 's|"sharedUserId": "org.mozilla.firefox.sharedID"|"sharedUserId": "org.ironfoxoss.ironfox.sharedID"|g' \
+    -e "s|\"sharedUserId\": \"org.mozilla.firefox.sharedID\"|\"sharedUserId\": \"${fenix_app_id}.sharedID\"|g" \
     -e "s/Config.releaseVersionName(project)/'${IRONFOX_IF_VERSION}'/" \
     "${IRONFOX_FENIX}/app/build.gradle" || return 1
 

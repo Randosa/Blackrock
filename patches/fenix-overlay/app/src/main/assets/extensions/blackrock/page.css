@@ -1,0 +1,19 @@
+video,
+iframe[src*="www.youtube.com/embed/"],
+iframe[src*="www.youtube-nocookie.com/embed/"],
+iframe[src*="player.vimeo.com/video/"],
+iframe[src*="player.twitch.tv/"],
+iframe[src*="www.dailymotion.com/embed/video/"],
+img[src^="data:image/" i]:not([src^="data:image/svg+xml" i]),
+img[src^="blob:" i] {
+  display: none !important;
+}
+
+/* Gecko renders the alt text on blocked remote images. Bound the blank box. */
+img:-moz-broken:not([alt=""]) {
+  max-block-size: 3em !important;
+}
+
+img:-moz-broken[alt=""] {
+  display: none !important;
+}

@@ -1,0 +1,30 @@
+diff --git a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
+--- a/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
++++ b/mobile/android/fenix/app/src/main/java/org/mozilla/fenix/components/toolbar/BrowserToolbarMiddleware.kt
+@@ -887,12 +887,14 @@
+         val isTallWindow = isTallScreen()
+         val shouldUseExpandedToolbar = settings.shouldUseExpandedToolbar
+         val primarySlotAction =
+-            ShortcutType.fromValue(settings.toolbarExpandedShortcutKey)?.toToolbarAction(false) ?: getBookmarkAction()
++            ShortcutType.fromValue(settings.toolbarExpandedShortcutKey)
++                ?.takeUnless { it == ShortcutType.BACK }
++                ?.toToolbarAction(false) ?: getBookmarkAction()
+ 
+         return listOf(
++                ToolbarActionConfig(ToolbarAction.Back) { shouldUseExpandedToolbar && isTallWindow && !isWideWindow },
++                ToolbarActionConfig(ToolbarAction.Forward) { shouldUseExpandedToolbar && isTallWindow && !isWideWindow },
+                 ToolbarActionConfig(primarySlotAction) { shouldUseExpandedToolbar && isTallWindow && !isWideWindow },
+-                ToolbarActionConfig(ToolbarAction.Share) { shouldUseExpandedToolbar && isTallWindow && !isWideWindow },
+-                ToolbarActionConfig(ToolbarAction.NewTab) { shouldUseExpandedToolbar && isTallWindow && !isWideWindow },
+                 ToolbarActionConfig(ToolbarAction.TabCounter) {
+                     shouldUseExpandedToolbar && isTallWindow && !isWideWindow
+                 },
+@@ -1155,7 +1157,7 @@
+                     if (ShortcutType.fromValue(settings.activeSimpleToolbarShortcutKey) == ShortcutType.BACK) {
+                         updateEndBrowserActions(store)
+                     }
+-                    if (ShortcutType.fromValue(settings.toolbarExpandedShortcutKey) == ShortcutType.BACK) {
++                    if (settings.shouldUseExpandedToolbar) {
+                         updateNavigationActions(store)
+                     }
+                 }

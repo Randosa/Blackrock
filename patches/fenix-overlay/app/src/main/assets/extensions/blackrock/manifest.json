@@ -1,0 +1,23 @@
+{
+  "manifest_version": 2,
+  "name": "Blackrock media blocking",
+  "version": "1.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "media@blackrock.invalid",
+      "data_collection_permissions": {"required": ["none"]}
+    },
+    "gecko_android": {}
+  },
+  "permissions": ["http://*/*", "https://*/*", "webRequest", "webRequestBlocking"],
+  "content_security_policy": "script-src 'self'; object-src 'none'; connect-src 'none'",
+  "background": {"scripts": ["network.js"]},
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "all_frames": true,
+    "match_about_blank": true,
+    "run_at": "document_start",
+    "css": ["page.css"],
+    "js": ["page.js"]
+  }]
+}

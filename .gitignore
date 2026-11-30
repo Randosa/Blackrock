@@ -9,3 +9,12 @@
 /overrides.mozconfig
 /scripts/root.txt
 /wip/
+
+# Android command-line tools user preferences
+/.java/
+
+# Local Android and Gradle build caches
+/.android/
+/.cache/
+/.gradle/
+/.kotlin/

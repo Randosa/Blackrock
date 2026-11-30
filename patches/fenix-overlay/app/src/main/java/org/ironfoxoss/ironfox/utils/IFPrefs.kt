@@ -50,26 +50,34 @@ object IFPrefs {
     prefs.setDefaultBoolPref(R.string.pref_key_delete_open_tabs_now, true) // [DEFAULT] Open tabs
     prefs.setDefaultBoolPref(R.string.pref_key_delete_permissions_now, true) // [DEFAULT] Permissions
 
-    // Clear browsing history, cache, download history, and open tabs on exit by default
-    prefs.setDefaultBoolPref(R.string.pref_key_delete_browsing_data_on_quit, true)
-    prefs.setDefaultBoolPref(R.string.pref_key_delete_browsing_history_on_quit, true) // Browsing history
-    prefs.setDefaultBoolPref(R.string.pref_key_delete_caches_on_quit, true) // Cache
-    prefs.setDefaultBoolPref(R.string.pref_key_delete_downloads_on_quit, true) // Download history
-    prefs.setDefaultBoolPref(R.string.pref_key_delete_open_tabs_on_quit, true) // Open tabs
+    // Keep browsing history, cache, download history, and open tabs by default
+    prefs.setDefaultBoolPref(R.string.pref_key_delete_browsing_data_on_quit, false)
+    prefs.setDefaultBoolPref(R.string.pref_key_delete_browsing_history_on_quit, false) // Browsing history
+    prefs.setDefaultBoolPref(R.string.pref_key_delete_caches_on_quit, false) // Cache
+    prefs.setDefaultBoolPref(R.string.pref_key_delete_downloads_on_quit, false) // Download history
+    prefs.setDefaultBoolPref(R.string.pref_key_delete_open_tabs_on_quit, false) // Open tabs
 
     /// Ensure we don't clear cookies and permissions by default
     prefs.setDefaultBoolPref(R.string.pref_key_delete_cookies_and_site_data_on_quit, false)
     prefs.setDefaultBoolPref(R.string.pref_key_delete_permissions_on_quit, false)
 
+    // Keep the address field within reach and default to the Forest theme.
+    prefs.setDefaultBoolPref(R.string.pref_key_toolbar_bottom, true)
+    prefs.setDefaultBoolPref(R.string.pref_key_toolbar_expanded, true)
+    if (!prefs.prefExists(R.string.pref_key_follow_device_theme)) {
+      prefs.setDefaultBoolPref(R.string.pref_key_dark_theme, true)
+      prefs.setDefaultBoolPref(R.string.pref_key_follow_device_theme, false)
+    }
+
     // Configure the default homepage
-    prefs.setDefaultBoolPref(R.string.pref_key_customization_bookmarks, false) // Recently Saved Bookmarks
+    prefs.setDefaultBoolPref(R.string.pref_key_customization_bookmarks, true) // Recently Saved Bookmarks
     prefs.setDefaultBoolPref(R.string.pref_key_recent_tabs, false) // Recently Tabs
     prefs.setDefaultBoolPref(R.string.pref_key_history_metadata_feature, false) // Recently Visited
     prefs.setDefaultBoolPref(R.string.pref_key_privacy_report, false) // Privacy Report
     prefs.setDefaultBoolPref(R.string.pref_key_show_top_sites, true) // [DEFAULT] Shortcuts
 
-    /// Disable AccuWeather by default, but allow users to enable it if desired
-    prefs.setDefaultBoolPref(R.string.pref_key_enable_homepage_weather_widget, true) // UI
+    // Keep the homepage free of weather feeds.
+    prefs.setDefaultBoolPref(R.string.pref_key_enable_homepage_weather_widget, false) // UI
     prefs.setDefaultBoolPref(R.string.pref_key_show_homepage_weather_widget, false)
 
     // Disable AI Controls

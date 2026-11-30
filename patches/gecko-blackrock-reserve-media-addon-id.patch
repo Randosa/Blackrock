@@ -1,0 +1,20 @@
+diff --git a/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs b/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
+--- a/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
++++ b/toolkit/mozapps/extensions/internal/XPIInstall.sys.mjs
+@@ -733,6 +733,16 @@
+     if (!addon.id && aLocation.isTemporary) {
+       addon.id = generateTemporaryInstallID(aPackage.file);
+     }
++  }
++
++  // Private-mode permission is stored by add-on ID. Reserve Blackrock's
++  // built-in ID so a profile add-on cannot inherit that permission.
++  if (
++    addon.id === "media@blackrock.invalid" &&
++    (!aLocation.isBuiltin ||
++      addon.rootURI !== "resource://android/assets/extensions/blackrock/")
++  ) {
++    throw new Error("Blackrock's media add-on ID is reserved for the packaged extension");
+   }
+ 
+   addon.propagateDisabledState(aOldAddon);

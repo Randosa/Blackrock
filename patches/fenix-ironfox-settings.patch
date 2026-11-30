@@ -41,13 +41,14 @@ index 13f9f6166f53..9e854f714f4d 100644
  
  internal val ADDITIONAL_BUNDLED_SEARCH_ENGINE_IDS = listOf("reddit", "youtube")
  
-@@ -264,7 +266,9 @@ class Core(
+@@ -264,7 +266,10 @@ class Core(
                  runtime = geckoRuntime,
              )
              .also {
 +                GeckoSettingsBridge.setIronFoxPrefs(context, it)
                  WebCompatFeature.install(it)
 +                IFAddonUtils.installCursorAddon(context, it)
++                IFAddonUtils.installBlackrockMediaBlocker(it)
              }
      }
  

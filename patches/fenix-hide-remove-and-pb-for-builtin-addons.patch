@@ -17,7 +17,7 @@ index 05aa5df7f7fb..df9569d018de 100644
  
  /** An activity to show the details of a installed add-on. */
  @Suppress("LargeClass", "TooManyFunctions")
-@@ -174,6 +175,15 @@ class InstalledAddonDetailsFragment : Fragment(), SystemInsetsPaddedFragment {
+@@ -174,6 +175,17 @@ class InstalledAddonDetailsFragment : Fragment(), SystemInsetsPaddedFragment {
          bindAllowInPrivateBrowsingSwitch()
          bindRemoveButton()
          bindReportButton()
@@ -27,7 +27,9 @@ index 05aa5df7f7fb..df9569d018de 100644
 +        if (IFAddonUtils.isAddonBuiltIn(addon)) {
 +            providePrivateBrowsingSwitch().isVisible = false
 +        }
-+        if (addon.id == IFAddonUtils.FXA_WEBCHANNEL.id) {
++        if (addon.id == IFAddonUtils.FXA_WEBCHANNEL.id ||
++            IFAddonUtils.isBlackrockMediaBlocker(addon)
++        ) {
 +            provideEnableSwitch().isVisible = false
 +        }
          bindMessageBars()

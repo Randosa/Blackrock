@@ -116,11 +116,11 @@ readonly IRONFOX_RELEASE
 if [[ "${IRONFOX_RELEASE}" == 1 ]]; then
   readonly IRONFOX_CHANNEL='release'
   readonly IRONFOX_CHANNEL_PRETTY='Release'
-  readonly IRONFOX_NAME='IronFox'
+  readonly IRONFOX_NAME='Blackrock'
 else
   readonly IRONFOX_CHANNEL='nightly'
   readonly IRONFOX_CHANNEL_PRETTY='Nightly'
-  readonly IRONFOX_NAME='IronFox Nightly'
+  readonly IRONFOX_NAME='Blackrock Nightly'
 fi
 
 readonly IRONFOX_OUTPUTS_AAB="${IRONFOX_OUTPUTS}/aab"
@@ -1852,7 +1852,7 @@ fi
 readonly IRONFOX_SIGN
 
 # Do we want to skip the prompt to install IronFox via ADB after signing?
-readonly IRONFOX_SIGN_SKIP_ADB_DEFAULT=0
+readonly IRONFOX_SIGN_SKIP_ADB_DEFAULT=1
 if [[ -z "${IRONFOX_SIGN_SKIP_ADB+x}" ]] || [[ "${IRONFOX_SIGN_SKIP_ADB}" == "" ]] || [[ "${IRONFOX_SIGN_SKIP_ADB}" == "null" ]]; then
   IRONFOX_SIGN_SKIP_ADB="${IRONFOX_SIGN_SKIP_ADB_DEFAULT}"
 fi

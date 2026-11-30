@@ -705,7 +705,7 @@ function prepare_fenix() {
   "${IRONFOX_SED}" -i \
     -e 's/Address bar - Firefox Suggest/Address bar/' \
     -e 's/Agree and continue/Continue/' \
-    -e 's/Fast and secure web browsing/The private, secure, user first web browser for Android./' \
+    -e 's/Fast and secure web browsing/Private browsing with images and video blocked./' \
     -e 's/Google Search/Google search/' \
     -e 's/Learn more about Firefox Suggest/Learn more about search suggestions/' \
     -e 's/Notifications help you stay safer with Firefox/Enable notifications/' \
@@ -768,6 +768,11 @@ function prepare_fenix() {
   # Remove default shortcuts
   "${IRONFOX_RM}" -v "${IRONFOX_FENIX}/app/src/main/res/raw/default_pinned_shortcuts.json" || return 1
   "${IRONFOX_RM}" -v "${IRONFOX_FENIX}/app/src/main/res/raw/default_shortcuts.json" || return 1
+
+  # Block the downloads library from reintroducing APK installation permission.
+  "${IRONFOX_SED}" -i \
+    -e 's|<uses-permission-sdk-23 android:name="android.permission.REQUEST_INSTALL_PACKAGES" />|<uses-permission-sdk-23 android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />|' \
+    "${IRONFOX_FENIX}/app/src/main/AndroidManifest.xml" || return 1
 
   # Apply Fenix overlay
   apply_overlay "${IRONFOX_FENIX_OVERLAY}/" || return 1
