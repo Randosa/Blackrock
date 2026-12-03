@@ -1,10 +1,7 @@
 diff --git a/mobile/android/fenix/app/src/main/AndroidManifest.xml b/mobile/android/fenix/app/src/main/AndroidManifest.xml
 --- a/mobile/android/fenix/app/src/main/AndroidManifest.xml
 +++ b/mobile/android/fenix/app/src/main/AndroidManifest.xml
-@@ -954,6 +954,19 @@
-             <action android:name="org.mozilla.fenix.NIMBUS_TOOLING" />
-           </intent-filter>
-         </receiver>
+@@ -956,3 +956,16 @@
 +
 +        <receiver
 +            android:name="org.mozilla.fenix.blackrock.BlackrockDeviceAdminReceiver"
