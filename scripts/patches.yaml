@@ -938,6 +938,13 @@ patches:
     effect: "Android views and Compose share the Blackrock Forest palette."
     category: "User Interface"
 
+  - file: "fenix-blackrock-vpn-enforcement.patch"
+    name: "Fenix - Blackrock VPN enforcement"
+    description: "Registers the Blackrock Android Device Policy Controller."
+    reason: "Lets enrolled devices enforce Tailscale VPN lockdown."
+    effect: "Enrolled device owners can manage the VPN from Blackrock settings."
+    category: "Security"
+
   - file: "fenix-blackrock-navigation.patch"
     name: "Fenix - Blackrock navigation"
     description: "Adds back and forward buttons to the expanded phone toolbar."

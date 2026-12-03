@@ -17,3 +17,15 @@ function stopVideo(event) {
 for (const type of ["loadstart", "play"]) {
   document.addEventListener(type, stopVideo, true);
 }
+
+async function applyImageRestore() {
+  const end = await browser.runtime.sendMessage("imageRestoreUntil");
+  const remaining = end - Date.now();
+  if (remaining <= 0 || !document.documentElement) return;
+
+  const root = document.documentElement;
+  root.setAttribute("data-blackrock-restore-images", "");
+  setTimeout(() => root.removeAttribute("data-blackrock-restore-images"), remaining);
+}
+
+applyImageRestore().catch(error => console.error("Blackrock image restoration:", error));

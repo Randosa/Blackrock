@@ -22,6 +22,8 @@ import org.ironfoxoss.core.R as ironfoxR
 import org.ironfoxoss.ironfox.utils.GeckoSettingsBridge
 import org.ironfoxoss.ironfox.utils.IronFoxPreferences
 import org.mozilla.fenix.R as fenixR
+import org.mozilla.fenix.blackrock.bindDeviceAdmin
+import org.mozilla.fenix.blackrock.bindVpnEnforcement
 import org.mozilla.fenix.components.Push
 import org.mozilla.fenix.e2e.SystemInsetsPaddedFragment
 import org.mozilla.fenix.ext.components
@@ -52,6 +54,11 @@ class IronFoxSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFr
     showToolbar(getString(ironfoxR.string.if_preferences))
 
     updaterPreferences.bind()
+    bindDeviceAdmin(requirePreference(fenixR.string.pref_key_blackrock_device_admin))
+    bindVpnEnforcement(
+      requirePreference(fenixR.string.pref_key_blackrock_vpn_enforcement),
+      viewLifecycleOwner.lifecycleScope,
+    )
 
     /*** Miscellaneous ***/
 

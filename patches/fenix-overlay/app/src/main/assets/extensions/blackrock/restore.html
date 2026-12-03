@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency image restore</title>
+<style>
+  :root { color-scheme: light dark; font: 1rem system-ui; }
+  body { margin: 1rem; min-width: 15rem; }
+  button { font: inherit; width: 100%; padding: 0.65rem; }
+  p { line-height: 1.4; }
+</style>
+<button id="restore" type="button" disabled>Restore images for 2 minutes</button>
+<p>This reloads the current tab. A 15-minute cooldown follows.</p>
+<p id="status" role="status"></p>
+<script src="restore.js"></script>
+</html>

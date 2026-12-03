@@ -3,9 +3,12 @@ iframe[src*="www.youtube.com/embed/"],
 iframe[src*="www.youtube-nocookie.com/embed/"],
 iframe[src*="player.vimeo.com/video/"],
 iframe[src*="player.twitch.tv/"],
-iframe[src*="www.dailymotion.com/embed/video/"],
-img[src^="data:image/" i]:not([src^="data:image/svg+xml" i]),
-img[src^="blob:" i] {
+iframe[src*="www.dailymotion.com/embed/video/"] {
+  display: none !important;
+}
+
+html:not([data-blackrock-restore-images]) img[src^="data:image/" i]:not([src^="data:image/svg+xml" i]),
+html:not([data-blackrock-restore-images]) img[src^="blob:" i] {
   display: none !important;
 }
 

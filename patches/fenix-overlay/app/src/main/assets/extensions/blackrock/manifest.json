@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Blackrock media blocking",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "browser_specific_settings": {
     "gecko": {
       "id": "media@blackrock.invalid",
@@ -9,9 +9,13 @@
     },
     "gecko_android": {}
   },
-  "permissions": ["http://*/*", "https://*/*", "webRequest", "webRequestBlocking"],
+  "permissions": ["http://*/*", "https://*/*", "webRequest", "webRequestBlocking", "storage"],
   "content_security_policy": "script-src 'self'; object-src 'none'; connect-src 'none'",
   "background": {"scripts": ["network.js"]},
+  "browser_action": {
+    "default_title": "Emergency image restore",
+    "default_popup": "restore.html"
+  },
   "content_scripts": [{
     "matches": ["http://*/*", "https://*/*"],
     "all_frames": true,

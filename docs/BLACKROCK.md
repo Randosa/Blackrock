@@ -34,7 +34,7 @@ The [GitHub workflow](../.github/workflows/blackrock.yml) runs the rule tests on
 - IronFox initializes its customized uBlock Origin during onboarding with a downloaded extension. A uBlock filter would depend on that installation and its settings, and the generic media type also covers audio.
 - Blackrock uses a separate WebExtension installed from APK assets through GeckoView's built-in extension controller. Gecko reserves the blocker ID for its built-in APK origin. The main runtime checks built-in provenance before granting private browsing access. The dedicated extension leaves IronFox's tracker filtering in place.
 - Early URL rules block known raster requests and selected player frames. Response MIME rules cancel extensionless raster and video responses when Firefox exposes the headers. Native presentation rules hide video, known player frames and selected embedded images. Explicit attachment responses survive MIME filtering. The content script stops attached HTML video when it can identify it. Inline SVG and external SVG MIME are preserved for site interfaces. Gecko can render available alt text for failed external images and the stylesheet constrains the space they occupy.
-- Request classification cannot fully distinguish visual media from files or data used by site features. CSS data URLs, blob-backed CSS backgrounds, ambiguous streams, service-worker caches, canvases, shadow DOM, inline SVG art, top-level image navigation, and direct uploads/downloads can fall outside some rules. Known autoplay restrictions are still inherited from IronFox. CAPTCHA, camera previews, visual editors, video calls and image-based authentication can be affected. There is no per-site override in this build.
+- Request classification cannot fully distinguish visual media from files or data used by site features. CSS data URLs, blob-backed CSS backgrounds, ambiguous streams, service-worker caches, canvases, shadow DOM, inline SVG art, top-level image navigation, and direct uploads/downloads can fall outside some rules. Known autoplay restrictions are still inherited from IronFox. CAPTCHA, camera previews, visual editors, video calls and image-based authentication can be affected. From the browser menu, open Extensions → Emergency image restore. The button reloads the current web tab and allows new image requests for two minutes in that tab. Image filtering then resumes automatically, and already loaded remote images remain visible until navigation or reload. Video filtering stays active. A browser-wide 15-minute cooldown starts when the two-minute window ends and persists across browser restarts.
 - Registration uses an asynchronous GeckoView startup API. First-launch deep-link races, update behavior and private-mode timing still need Android verification. The extension is presented as a built-in add-on and may be exposed in the inherited add-ons manager.
 
 ## Privacy and device safety
@@ -61,3 +61,16 @@ On the Pixel, record ABI, OS build, security patch, and exploit protection statu
 ## Upstream updates
 
 Run `./blackrock/check-upstream.sh` to compare the current pin with the official stable release. Scheduled CI performs the same check. Review release notes, rebase the small Blackrock changes, refresh the pin, and rerun the patch checks, browser fixture, ARM64 build and device test list. Keep stable and nightly package IDs, version codes and signer identities distinct as applicable. Retain upstream source and license notices when distributing.
+
+## Android device administration
+
+In Blackrock preferences under Security, **Request device admin** opens Android's opt-in Device Admin prompt. A device user can deactivate this role in Android settings and then uninstall Blackrock. Device Admin does not grant control of the VPN.
+
+The **Enforce Tailscale VPN** switch requires Blackrock to be the Device Owner. For development, install the updated APK on an eligible test device with ADB enabled, then enroll the supplied receiver:
+
+```sh
+adb shell dpm set-device-owner org.blackrock.browser/org.mozilla.fenix.blackrock.BlackrockDeviceAdminReceiver
+adb shell dpm list-owners
+```
+
+Android can reject enrollment when a device already has accounts, users or profiles, or another device owner. Use a clean test device for ADB enrollment. Install and sign in to Tailscale before enabling the switch. The switch sets Android's always-on lockdown policy and applies Tailscale's Android `ForceEnabled` restriction. Lockdown blocks network traffic while the tunnel is unavailable. The admin passphrase controls changes to VPN enforcement. Disabling the switch releases that VPN policy while Blackrock remains the Device Owner.

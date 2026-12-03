@@ -2,4 +2,20 @@
 <resources>
     <string name="blackrock_media_blocking_title">Image and video blocking</string>
     <string name="blackrock_media_blocking_summary">Enabled by default in regular and private tabs. Audio remains available.</string>
+    <string name="pref_key_blackrock_vpn_enforcement" translatable="false">pref_key_blackrock_vpn_enforcement</string>
+    <string name="blackrock_vpn_enforcement">Enforce Tailscale VPN</string>
+    <string name="blackrock_vpn_enforcement_summary">Keep Tailscale on and block network traffic when the VPN is disconnected.</string>
+    <string name="blackrock_vpn_enrollment_required">Enroll Blackrock as the Android device owner to enforce Tailscale. Standard device administrator access cannot enforce this policy.</string>
+    <string name="blackrock_vpn_enable_title">Enforce Tailscale VPN</string>
+    <string name="blackrock_vpn_disable_title">Remove Tailscale enforcement</string>
+    <string name="blackrock_vpn_passphrase">Admin passphrase</string>
+    <string name="blackrock_vpn_create_passphrase">Create an admin passphrase of at least 12 characters. You will need it to change VPN enforcement later. Sign in to Tailscale before enabling enforcement.</string>
+    <string name="blackrock_vpn_enter_passphrase">Enter the admin passphrase to change VPN enforcement.</string>
+    <string name="blackrock_vpn_wrong_passphrase">Incorrect admin passphrase.</string>
+    <string name="blackrock_vpn_policy_error">Unable to change VPN enforcement. Check device owner enrollment and make sure Tailscale is installed.</string>
+    <string name="pref_key_blackrock_device_admin" translatable="false">pref_key_blackrock_device_admin</string>
+    <string name="blackrock_device_admin">Request device admin</string>
+    <string name="blackrock_device_admin_summary">Android requires deactivating Blackrock as a device administrator before uninstalling it.</string>
+    <string name="blackrock_device_admin_active">Blackrock is an active device administrator.</string>
+    <string name="blackrock_device_admin_unavailable">Android could not open the device administrator prompt.</string>
 </resources>

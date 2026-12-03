@@ -243,6 +243,17 @@
     android:title="@string/if_preferences_security"
     app:iconSpaceReserved="false">
 
+    <androidx.preference.SwitchPreference
+      android:key="@string/pref_key_blackrock_vpn_enforcement"
+      android:persistent="false"
+      android:title="@string/blackrock_vpn_enforcement"
+      app:iconSpaceReserved="false" />
+
+    <androidx.preference.Preference
+      android:key="@string/pref_key_blackrock_device_admin"
+      android:title="@string/blackrock_device_admin"
+      app:iconSpaceReserved="false" />
+
     <!-- Whether we should allow the installation of add-ons -->
     <androidx.preference.SwitchPreference
       android:defaultValue="false"

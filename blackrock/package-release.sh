@@ -24,7 +24,7 @@ if grep -Eq "^application-debuggable|^uses-permission[^:]*: name='android.permis
 fi
 assets="assets/extensions/blackrock"
 sources="patches/fenix-overlay/app/src/main/$assets"
-for asset in manifest.json network.js page.js page.css; do
+for asset in manifest.json network.js page.js page.css restore.html restore.js; do
   unzip -p "$apk" "$assets/$asset" | cmp - "$sources/$asset"
 done
 unzip -p "$apk" "$assets/manifest.json" | jq -e '
@@ -32,7 +32,7 @@ unzip -p "$apk" "$assets/manifest.json" | jq -e '
   .browser_specific_settings.gecko.id == "media@blackrock.invalid" and
   .browser_specific_settings.gecko.data_collection_permissions == {"required": ["none"]} and
   (.content_security_policy | contains("connect-src \u0027none\u0027")) and
-  .permissions == ["http://*/*", "https://*/*", "webRequest", "webRequestBlocking"]'
+  .permissions == ["http://*/*", "https://*/*", "webRequest", "webRequestBlocking", "storage"]'
 mkdir -p outputs/blackrock
 output="blackrock-$version-arm64-v8a.apk"
 cp "$apk" "outputs/blackrock/$output"
